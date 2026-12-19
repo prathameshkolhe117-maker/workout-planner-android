@@ -10,8 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip Android Project
-        run: unzip -o workout_planner_android.zip
+      - name: Unpack Android Project
+        run: |
+          base64 -d workout_planner_android.txt > workout_planner_android.zip
+          unzip -o workout_planner_android.zip
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
